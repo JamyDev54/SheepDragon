@@ -1,0 +1,107 @@
+enabled: true
+
+warzone:
+  world: "fromage"
+  min-x: -200
+  max-x: 200
+  min-y: 70
+  max-y: 90
+  min-z: -200
+  max-z: 200
+
+event:
+  duration-seconds: 180
+  auto-start-interval-seconds: -1 # -1 = ne se lance pas automatiquement
+  hits-per-teleport: 20
+  max-teleports: 7
+  multiplier-percent-per-teleport: 100
+  base-multiplier-percent: 100
+  teleport-radius:
+    min: 8
+    max: 25
+
+  dragon-fireball-effect:
+    enabled: true
+    radius: 10
+    horizontal: 1.8
+    vertical: 0.9
+    burn-seconds: 5
+    trigger-on-teleport: true
+    trigger-on-final: true
+
+  egg:
+    scale: 1.2
+    classic:
+      chance: 25
+      nametag-lines:
+        - "§5🥚 §dDragon Egg"
+        - "§7Type: §fClassique"
+        - "§fMultiplicateur: §d{multiplier}%"
+        - "§fTéléportations: §d{teleports}/{maxTeleports}"
+        - "§fCoups palier: §d{hitsOnStep}/{hitsPerStep}"
+    golden:
+      chance: 75
+      nametag-lines:
+        - "§6✨ 🥚 §eDragon Egg Doré"
+        - "§7Type: §6Doré"
+        - "§fMultiplicateur: §6{multiplier}%"
+        - "§fTéléportations: §6{teleports}/{maxTeleports}"
+        - "§fCoups palier: §6{hitsOnStep}/{hitsPerStep}"
+
+messages:
+  prefix: "§6[SheepDragon] §r"
+  start-broadcast:
+    - "§6§m------------------------------"
+    - "§d🥚 Événement Dragon Egg lancé !"
+    - "§fType: §e{eggType}"
+    - "§fMonde: §e{world} §7| §fX: §e{x} §7Y: §e{y} §7Z: §e{z}"
+    - "§fVous avez §e{duration}s §fpour taper l'œuf !"
+    - "§6§m------------------------------"
+  teleported:
+    - "§d🥚 Dragon Egg téléporté !"
+    - "§fNouveau multiplicateur: §e{multiplier}%"
+    - "§fTéléportations: §e{teleports}/{maxTeleports}"
+  finished:
+    - "§6§m------------------------------"
+    - "§d🥚 Dragon Egg terminé après §e{teleports} §ftéléportations."
+    - "§6§m------------------------------"
+  end-broadcast:
+    - "§6§m------------------------------"
+    - "§d🥚 Fin de l'événement Dragon Egg !"
+    - "§6§m------------------------------"
+  top-line: "§6Top #{rank} §f{player} §7- §e{hits} coups"
+  top-empty: "§7Aucun joueur classé pour cet événement."
+  reward-log: "§7Récompenses exécutées pour §e{player} §7(rang {rank})."
+  already-running: "§cUn événement Dragon Egg est déjà en cours."
+  no-running: "§cAucun événement Dragon Egg en cours."
+  started-manual: "§aÉvénement Dragon Egg lancé manuellement."
+  stopped: "§eÉvénement Dragon Egg arrêté."
+  reloaded: "§aConfiguration SheepDragon rechargée."
+  status-running: "§aDragon Egg en cours §7- §f{time}s restantes, §e{teleports}/{maxTeleports} téléportations, x{multiplier}%"
+  status-idle: "§eAucun Dragon Egg actif."
+  usage: "§cUsage: /sheepdragon <start|stop|reload|status>"
+
+top-rewards:
+  "1":
+    - "money add {player} 500"
+    - "eco give {player} 25000"
+    - "points add {player} 30"
+    - "mystictoken give {player} 3"
+  "2":
+    - "money add {player} 400"
+    - "eco give {player} 20000"
+    - "points add {player} 24"
+    - "mystictoken give {player} 2"
+  "3":
+    - "money add {player} 300"
+    - "eco give {player} 15000"
+    - "points add {player} 18"
+    - "mystictoken give {player} 1"
+  "4":
+    - "money add {player} 200"
+    - "eco give {player} 10000"
+    - "points add {player} 12"
+  "5":
+    - "money add {player} 100"
+    - "eco give {player} 5000"
+    - "points add {player} 6"

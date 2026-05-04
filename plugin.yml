@@ -1,0 +1,16 @@
+name: SheepDragon
+main: SheepDragon\Main
+version: 1.0.0
+api: 5.0.0
+author: MatthieuPN
+
+commands:
+  sheepdragon:
+    description: Gérer l'événement Dragon Egg
+    usage: "/sheepdragon <start|stop|reload|status>"
+    aliases: ["dragonegg", "sdragon"]
+    permission: sheepdragon.command.admin
+
+permissions:
+  sheepdragon.command.admin:
+    default: op
